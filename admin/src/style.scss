@@ -1,0 +1,155 @@
+// The Royal Mail Rates screens. Every selector starts with .trm, the plugin's own prefix, so that nothing here can reach WordPress's interface.
+// Colours and sizes follow the approved drawing; every text colour meets 4.5:1 on its ground.
+.trm {
+	--trm-ink: #17191e;
+	--trm-muted: #5b616b;
+	--trm-line: #dcdad3;
+	--trm-green: #1f5a3d;
+	max-width: 1280px;
+	margin: 20px 20px 40px 0;
+	color: var(--trm-ink);
+	font-size: 14px;
+	line-height: 1.5;
+
+	h1 { margin: 0; font-size: 28px; font-weight: 700; }
+	h1:focus { outline: none; }
+	h2 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+	h3 { margin: 18px 0 4px; font-size: 14px; font-weight: 600; }
+	a, .trm-link { color: var(--trm-green); }
+}
+.trm-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.trm-header__title { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.trm-tabs {
+	display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 24px; border-bottom: 1px solid var(--trm-line);
+	a { padding: 12px 14px; margin-bottom: -1px; color: var(--trm-muted); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+	a.is-current { color: var(--trm-ink); border-bottom-color: var(--trm-green); }
+}
+.trm-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; margin-top: 24px; }
+.trm-columns__main { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.trm-columns__side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.trm-card { box-sizing: border-box; max-width: 760px; padding: 22px; background: #fff; border: 1px solid var(--trm-line); border-radius: 10px; }
+.trm-columns__main > .trm-card { max-width: none; }
+// The Rate log fills the page, as its table needs: the filters share one line, and the opened quote is as wide.
+.trm-card--wide { max-width: none; }
+.trm-card--dark {
+	background: var(--trm-ink); border-color: var(--trm-ink); color: #fff;
+	h2 { color: #fff; }
+	p { color: #c9ccd1; }
+}
+.trm-card__inset { padding: 6px 16px 10px; background: #fff; color: var(--trm-ink); border-radius: 8px; p { color: var(--trm-muted); } }
+.trm-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.trm-muted { color: var(--trm-muted); }
+.trm-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.trm-figure { font-size: 30px; font-weight: 700; line-height: 1.3; }
+.trm-small { font-size: 12px; }
+.trm-hint { margin: 6px 0 0; color: var(--trm-muted); font-size: 13px; }
+.trm-label { display: block; margin: 12px 0 6px; font-weight: 600; }
+.trm-pill {
+	display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+	&--ok { background: #e3f1e8; color: #174d33; }
+	&--warn { background: #fbecd2; color: #7a4500; }
+	&--bad { background: #f9e1df; color: #8f1d17; }
+	&--neutral { background: #ecebe6; color: #3d424a; }
+}
+.trm-in {
+	box-sizing: border-box; min-height: 44px; max-width: 100%; padding: 9px 10px; background: #fff; color: var(--trm-ink); border: 1px solid #8f8c84; border-radius: 6px; font: inherit;
+	&--num { width: 96px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+	&--wide { width: 100%; }
+	&:disabled { background: #f6f5f1; color: var(--trm-muted); }
+}
+.trm-find { display: flex; flex-wrap: wrap; gap: 8px; }
+.trm-find__box { flex: 1 1 200px; }
+.trm-find .components-button { min-height: 44px; }
+.trm-found { margin: 10px 0 0; padding: 0; list-style: none; li { margin: 0; } .trm-link { min-height: 44px; text-align: left; } }
+.trm-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.trm-fieldset { margin: 0; padding: 0; border: 0; }
+.trm-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.trm-fieldset .trm-check { display: flex; }
+.trm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 16px; }
+.trm-scroll { overflow-x: auto; }
+.trm-log { width: max-content; min-width: 100%; box-sizing: border-box; margin: 0; padding: 16px; background: var(--trm-ink); color: #e8e6df; border-radius: 8px; font: 12px/1.7 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+.trm-table {
+	width: 100%; min-width: 640px; border-collapse: collapse;
+	th { padding: 10px 12px; color: var(--trm-muted); font-size: 12px; font-weight: 600; text-align: left; border-bottom: 1px solid var(--trm-line); }
+	td { padding: 12px; vertical-align: middle; border-bottom: 1px solid #ecebe6; }
+}
+.trm-checks {
+	margin: 8px 0 0; padding: 0; list-style: none;
+	li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ecebe6; }
+}
+.trm-checks__right { display: flex; align-items: center; gap: 12px; }
+.trm-name { font-weight: 600; }
+.trm-kv { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 12px; margin: 16px 0 0; font-size: 13px; dt { color: var(--trm-muted); } dd { margin: 0; } }
+.trm-link { padding: 0; background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.trm-loading { display: flex; align-items: center; gap: 8px; color: var(--trm-muted); }
+.trm-break { overflow-wrap: anywhere; }
+.trm-lists { margin: 8px 0 0; padding: 0 0 0 18px; li { margin: 0 0 4px; } }
+.trm-address { margin: 4px 0 0; color: var(--trm-muted); font-size: 13px; }
+.trm-alert-focus:focus { outline: 2px solid #8f1d17; outline-offset: 2px; }
+
+// As PostNord's rate: the name is semi-bold, the price bold and not in the mono face, the one-line steps under the name are.
+// The text may wrap, however long; the price stays at the right of it and never drops under it.
+.trm-rate { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ecebe6; }
+.trm-rate__text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.trm-rate__name { font-weight: 600; .trm-muted { font-weight: 400; } }
+.trm-rate__price { flex: 0 0 auto; font-weight: 700; white-space: nowrap; }
+.trm-mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.trm-reason { margin: 14px 0 0; }
+.trm-subhead { margin: 20px 0 4px; font-size: 14px; }
+// A service not shown is a row like a rate: its names and the sentence under them, and a Change link at the right.
+.trm-not-shown { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ecebe6; }
+// The Services table: the percent sign stays beside its box, and the name box shows "Royal Mail Tracked 48 with Signature" whole.
+// The cells are 8px either side instead of 12, so that box and the service names beside it share the card (about 726px of table at
+// 1440px) without the table scrolling and without the names wrapping: the box takes 18.75em (265px), the names the rest.
+// The longest, "Royal Mail Special Delivery Guaranteed by 1pm", takes two lines in its column and is cut in its box.
+.trm-table--services { th, td { padding-left: 8px; padding-right: 8px; } }
+.trm-nowrap { white-space: nowrap; }
+.trm-in--name { width: 100%; min-width: 18.75em; }
+// The Rate log: the filters and the pager above and below the table, and the card of one quote opened under it.
+.trm-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; }
+.trm-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.trm-filter {
+	min-height: 44px; padding: 0 16px; background: #fff; color: var(--trm-ink); border: 1px solid #8f8c84; border-radius: 6px; font: 600 14px inherit; cursor: pointer;
+	&.is-current { background: var(--trm-ink); color: #fff; border-color: var(--trm-ink); }
+	&:disabled { color: var(--trm-muted); cursor: default; }
+}
+.trm-table tr.is-open td { background: #f1f6f3; }
+.trm-grow { flex: 1 1 240px; min-width: 0; }
+.trm-steps { display: block; color: var(--trm-muted); font-size: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+// Brought into view when a quote is opened: clear of WordPress's fixed admin bar, and with no focus ring on a card nobody tabbed to.
+.trm-card--open { margin-top: 20px; border-color: var(--trm-green); scroll-margin-top: 56px; &:focus { outline: none; } }
+
+// The Licence card on Overview.
+.trm-headline { margin: 8px 0 4px; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.trm-limit { margin: 8px 0 14px; padding: 12px 14px; background: #fbecd2; color: #5c3400; border-radius: 8px; }
+.trm-features { margin: 8px 0 0; padding: 0 0 0 18px; color: var(--trm-muted); font-size: 13px; li { margin: 0; } }
+.trm-licence-saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 6px; border-top: 1px solid var(--trm-line); }
+.trm-licence-saved__ending { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.trm-licence-saved__acts, .trm-key-form__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.trm-licence-saved__acts .trm-link, .trm-key-form__acts .trm-link { min-height: 44px; font-weight: 600; }
+.trm-key-form__acts { margin-top: 12px; }
+.trm-key-form__acts .components-button { min-height: 44px; }
+
+// The Packaging screen's boxes: the table scrolls sideways in a region of its own, the first column stays in view, and the numbers that
+// stopped a save have a heavier red border as well as aria-invalid, so that colour is not the only cue.
+.trm-table--boxes { min-width: 760px; th:first-child, td:first-child { position: sticky; left: 0; background: #fff; } }
+.trm-in--side { width: 72px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.trm-in--invalid { border: 2px solid #8f1d17; }
+
+// Packing rules: one row per rule that says what it does, opening to its lines. The green line marks where a dragged rule would land.
+.trm-rule { margin-top: 10px; border: 1px solid var(--trm-line); border-radius: 8px; }
+.trm-rule--drop-before { box-shadow: 0 -4px 0 -1px #1f5a3d; }
+.trm-rule--drop-after { box-shadow: 0 4px 0 -1px #1f5a3d; }
+.trm-rule.is-dragged { opacity: 0.5; }
+.trm-grip { padding: 10px 6px 10px 0; color: #8f8c84; font-size: 18px; letter-spacing: -4px; line-height: 1; cursor: grab; user-select: none; &:active { cursor: grabbing; } }
+.trm-rule__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 12px; }
+.trm-rule__num { width: 20px; color: var(--trm-muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.trm-rule__summary { flex: 1 1 260px; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.trm-rule__body { padding: 14px 12px 16px; background: #fbfaf7; border-top: 1px solid #ecebe6; border-radius: 0 0 8px 8px; }
+.trm-rule__line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+.trm-small-label { display: block; margin-bottom: 4px; color: var(--trm-muted); font-size: 12px; font-weight: 600; }
+.trm-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #fff; color: var(--trm-ink); border: 1px solid #8f8c84; border-radius: 6px; font: inherit; cursor: pointer; &:disabled { color: #b3b0a8; border-color: var(--trm-line); cursor: default; } }
+.trm-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+.trm-link--row { min-height: 44px; font-weight: 600; }
+// Under .trm so that it outweighs the green the page gives every link.
+.trm .trm-link--danger { color: #8f1d17; }
